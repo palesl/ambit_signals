@@ -1,0 +1,198 @@
+---
+bibliography: references.bib
+# 
+# format:
+#   pdf:
+#     number-sections: true
+#     colorlinks: true
+# header-includes:
+#   - \usepackage{setspace}
+#   - \doublespacing
+---
+
+\doublespacing
+
+Ministerial responsiveness is an integral characteristic of
+Westminster-style parliamentary debate [@eggers2014]. As such, oratory
+skill in defense of government policy is so important that, according to
+@norton_parliament_2005 [p. 65]: "there is the danger that parliamentary
+skills may be elevated over skills that may be just as necessary to
+control and lead a government department. A minister capable of
+strategic thinking, with good grasp of future policy requirements, and a
+capacity for hard work and administration may make little progress . . .
+if these are not matched by a capacity to handle oneself in debate."
+
+In the comparative literature, ministerial selection is often understood as a principal-agent problem,
+in which the task facing heads of government is to reduce agency loss
+among their ministers, which occurs when ministers depart from their
+government's agenda [@stromdelegation2003; @dowding_selection_2008;
+@huber_replacing_2008; @kam_ministerial_2010; @back_intra-party_2016].
+This literature considers the impact of institutional design, political experience, descriptive representation, and ideological positioning.
+
+<!-- @nyrup_consolidating_2024 show that both democracies and autocracies -->
+<!-- have increased the selection of female ministers, but the logic -->
+<!-- underlying this practice differs between the two systems. In -->
+<!-- democracies, agency loss from voters to policy is reduced through the -->
+<!-- equitable selection of women, while in autocracies, leaders select women -->
+<!-- to avoid having to select from their peer-rivals, who are overwhelmingly -->
+<!-- male. Democratic backsliding is reflected in preferences for ministerial -->
+<!-- selection in Russia [@schleiter_democracy_2013], and vice-versa in Korea -->
+<!-- [@hahm_exploring_2013]. -->
+
+Because parliamentary democracies have relatively few checks and
+balances, strong party control over each stage of delegation from voter
+to policy implementation, combined with screening mechanisms for
+potential ministers are common [@stromdelegation2003]. Political
+experience is consequently ubiquitous as a predictor of ministerial
+selection in studies of ministers in parliamentary democracy. 
+Experienced politicians are both more likely to be selected for political office
+[@dowding_selection_2014; @back_no_2018] and more likely to last longer
+in-post once selected [@rodriguez_teruel_selection_2018;
+@semenova_recruitment_2018]. Studies have differentiated between the
+types of experience which increase the chances of ministerial
+background, from pre-parliamentary careers
+[@de_winter_parliamentary_1991; @allen2014] and educational background
+[@dalvean2012; @fischer_duration_2012] to political experience inside
+the legislature [@maley_parliamentary_2018; @kerby_not_2021] outside the
+legislature [@allen2014], and age of entry into elected office
+[@cowley2012].
+
+A related line of research argues that immutable individual
+characteristics are routinely used by heads of government as heuristics
+to reduce agency loss. Inclusive political change such as the inclusion
+of quotas in party organisations, left-leaning parties and voters, and
+the presence of female political leaders have significantly increased
+women's cabinet representation [@krook_all_2012;
+@goddard_examining_2021; @heppell_conservative_2016]. However studies
+have also shown that role incongruity can damage women's prospects for
+promotion outside of traditionally 'female' portfolios [@curtin2022] and
+a 'glass cliff' dynamic sees women elevated to the position of finance
+minister during economic downturns [@armstrong2024]. While factions in single-party governments are sometimes hidden, studies also demonstrate that cabinet
+composition also takes into account the relative strengths of different
+wings of the governing party [@kubo_ministerial_2023; @leigh2000; @kefford2013], to accommodate
+'big beasts of the jungle' [@kingministerial1994; @shepsle_cabinet_1994;
+@laver_ministrables_2000], or to align the ministry ideologically with 
+the parliamentary party [@allen2009moves;
+@kam_ministerial_2010].
+
+Since virtually all parliamentary democracies source ministers primarily
+from legislative assemblies [@dowding_selection_2008;
+@dowding_selection_2014], the absence of studies centering parliamentary
+activities like speech as determinants of ministerial selection is
+puzzling. A long literature in social psychology on leadership shows
+evidence in favour of a so-called 'babble hypothesis' [@bass1990;
+@maclaren2020; @loignon2025], in which a strong driver of perceived
+leadership capability is speaking more frequently than rival candidates.
+Yet, just as the literature on ministerial selection neglects the role
+of legislative activity,[^1] studies in social psychology rarely extend
+beyond controlled experimental settings.
+
+[^1]: @maley_parliamentary_2018 examines committee membership as an
+    indicator for ministerial selection.
+
+How important, then, is parliamentary speech in leaders' evaluations of
+candidates for ministerial office? In several parliamentary systems in
+the Westminster tradition, specifically those who share the convention
+that ministers be drawn from (and are responsible to) the legislature,
+the question is particularly salient. On the one hand, studies
+increasingly show the importance of parliamentary speech among MPs as
+expressive of political positioning or substantive representation
+[@Proksch:2010; @proksch_politics_2014; @slapin2018; @ogrady2019;
+@hargrave2022; @clayton2017; @saalfeld2011; @hansen2015], an activity
+described by @bagehot1894 [p. 133] in *The English Constitution* as the
+second most important function of the House of Commons. On the other,
+the relevance of speech to its "most important function" (that of an
+elective body for government ministers) has not been studied.
+
+Ministerial selection's principal-agent theoretical framework implies
+investment under uncertainty [@akerlof1970]: neither MPs nor party
+leaders know before they are selected whether they are able to run
+government departments effectively. One way that sellers can communicate
+the superiority of their product is through the use of costly signaling
+devices such as advertising, accreditation or qualifications
+[@spence_job_1973; @connelly2011; @loignon2025]. This paper draws on
+this literature to argue that leaders consider parliamentary speech as a
+market signal to determine candidate suitability for ministerial roles.
+
+The theoretical model predicts that, because parliamentary speech is
+visible and because both MPs and party leaders alike view speechmaking
+as an important criterion for successful ministers, speechmaking
+functions as a signal which separates politically ambitious MPs from
+their peers. The analysis tests the association between speech volume in
+legislators' first terms in the Australian House of Representatives, the
+Canadian House of Commons, the Irish Dáil Éireann, and the UK House of
+Commons. Controlling for relevant pre-parliamentary experience, the
+results of a random effects meta analysis indicate that a one standard
+deviation increase in first-term parliamentary speech is associated with
+risk ratio of 1.27 \[95% CI: 1.19, 1.36\], a 27% increase in the
+probability of promotion to a ministerial role over the course of a
+typical parliamentary career.
+
+The theory has two corollary expectations. First, parliamentary speech
+functions as a job-market signal only for roles which require it. In the
+United Kingdom, party whips do not speak in the House. Results from a
+multinomial logistic model show that while speeches strongly predict
+promotion to ministerial roles, they do not predict promotion to the
+Whips' Office. Second, signaling theory posits that job markets may be
+segmented by gender or other immutable characteristics. Further, studies
+have consistently shown that women's parliamentary (or judicial) speech
+is perceived differently, and is more frequently interrupted
+[@jacobi2017; @vallejovera2022; @miller2023]. Therefore, heterogenous
+effects were assessed on legislators' gender, age, and professional
+background. On the whole, the results indicate that speechmaking does
+not appear to operate differently as a market signal across different
+segments of the population of legislators.
+
+The results inform our theoretical understanding of parliamentary
+speech. Scholars have interpreted parliamentary speech as a vessel for
+substantive representation [@pitkin1967; @ogrady2019], to communicate
+divergent political positions to voters [@slapin2018], or as indicative
+of differences in institutional design [@back2021]. Others have noted
+the signaling potential of speeches for legislative agenda setting
+[@austen-smith_information_1990], or have framed political speech as a
+delegation game between party leaders and ordinary legislators
+[@proksch_politics_2014]. The findings of this study contribute to this
+debate by suggesting that a substantial proportion of parliamentary
+speech is dedicated to the goal of ministerial selection. This reflects
+wider theoretical and enthnographic study on the roles of MPs; ambitious
+legislators see themselves as policy advocates and as representatives of
+the national interest rather than as simple facilitators of their
+constituents' views [@burke1774; @searing_westminsters_1994, p. 81].
+Given the elevated rates of speech among ministerial aspirants,
+parliamentary speech may be just as if not more reflective of political
+ambition than of representational linkage. The findings also contribute
+to the understanding of governance in Westminster systems, and provoke
+further research on the interaction of legislative-executive relations
+and adaptive institutional development.
+
+<!--# This study also provokes questions on governance in Westminster systems. Just as Spence's (1973) study of young people beginning their careers implies that university education need not have intrinsic value to function as a job market signal, the same may be true of parliamentary speech and ministerial selection. If  -->
+
+<!-- Supra national integration, as well as sub-national regionalisation have also been associated with a preference for technocratic leadership over national political experience. @back_does_2009 argue that a "Europeanization" of domestic political systems reduces the demand for ministers with significant experience in domestic politics. -->
+
+<!-- Conversely, subnational regionalisation and ethnic fractionalisation in Spain [@rodriguez-teruel_ministerial_2011, @harguindeguy_territorial_2023] has resulted in a preference for ministers with experience in national, rather than regional, politics. -->
+
+<!-- @dumont_belgium_2008 show that constitutional monarchies may leave unusual discretion to the monarch (in the context of general royal de-politicisation in parliamentary democracies), specifically in cases such as belgium where entrenched regional and ethnic divisions can stall the process of coalition and cabinet formation. @pukelis_prime_2023 shows how ministers in semi-presidential regimes are particularly vulnerable to dismissal after presidential elections. @kam_cabinet_2008 show that social fractionalisation combined with permissive proportional representation electoral institutions can lead to incoherant cabinet selection, creating instability and ultimately contributing to the fall of the french fourth republic. Background and political experience -->
+
+<!--# While party and political experience is by no means a necessary pre-requisite for ministerial selection [@de_winter_parliamentary_1991], @kaiser_linkages_2009 show that when outsiders are chosen for ministerial service in the German government, ministers quickly align their public political preferences with the government through party membership.  In this paper examine the association between legislative speech and ministerial selection across four parliamentary democracies, broadly in the Westminster tradition: Australia, Canada, Ireland and the United Kingdom.  -->
+
+```{=html}
+<!--# One proposed benefit of this arrangement is that ministers are
+both familiar with and responsible to parliament, thus reducing agency
+loss [@kerby_canada_2014].[^1] Given a restricted selection pool,
+competition for promotion is zero sum and reflects leadership studies on
+small groups in social psychology [@bass1990; @maclaren2020;
+@loignon2025]. Yet, similarly to the way literature on ministerial
+selection neglects the role of elite political behaviour,[^2] studies in
+social psychology rarely extend findings on the link between speaker
+participation and leadership perceptions beyond controlled experimental
+settings. Studies of leadership show evidence in favour of a so-called
+'babble hypothesis' \[\@maclaren2020\], in which the primary driver of
+perceived leadership capability is speaker time, rather than speech
+quality. This paper 
+
+[^1]: However, in countries with small legislatures like Ireland, the
+    requirement for responsible government can restrict the choice of
+    candidates for ministerial selection [@coakley_selection_1989;
+    @omalley_ministerial_2006].
+-->
+```

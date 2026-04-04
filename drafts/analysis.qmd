@@ -1,0 +1,368 @@
+---
+bibliography: references.bib
+# 
+# format:
+#   pdf:
+#     number-sections: true
+#     colorlinks: true
+#     keep_tex: true
+#     
+# execute:
+#   echo: false
+#   warning: false
+#   message: false
+# 
+# header-includes:
+#    - \usepackage{booktabs}
+#    - \usepackage{tabularx}
+#    - \usepackage[table,xcdraw]{xcolor}
+#    - \usepackage{threeparttablex} 
+---
+
+I now introduce and report findings from three studies on the
+association between speechmaking and ministerial selection in
+Westminster style systems. Study 1 conducts a comparative analysis and
+meta-analysis. It shows that a one standard deviation increase in the
+rate of first-term parliamentary speech is associated with a 27 per cent
+increased risk of career-long ministerial selection across Australia,
+Canada, Ireland and the United Kingdom \[95% CI: 17, 36\]. Study 2
+investigates whether the link between speech and promotion is dependent
+on the specific requirements of the role. Using a disaggregated measure
+of ministerial selection in the UK, it shows that the probability of
+selection to a ministerial role increases with the rate of speech, while
+the probability of selection to become a whip does not. Finally, Study 3
+assesses heterogeneous effects among MPs of different backgrounds,
+testing the extent to which the market for ministers in Westminster
+style systems is segmented or discriminatory. It finds no clear evidence
+for differential effects by gender, education or prior political
+experience but finds evidence that the effect of speechmaking is
+stronger among older entrants to Parliament in the UK and Ireland.
+
+Before presenting the details of each study, I first outline my approach
+to missing data, which is common to the first and third analyses. In the
+data across four parliaments, there there two significant sources of
+missing data that hinder the estimation of control variable parameters:
+educational background data (in Canada, Ireland and the United Kingdom)
+and data on prior professional background (in the United Kingdom).[^6]
+Since data on ministerial selection and speechmaking are complete over
+the study time periods, I take a multiple imputation approach to make
+full use of the available data [@vanbuuren2018]. Missing data are
+present at two stages. The first stage stage is due to failure of fuzzy
+matching procedures when linking educational data in Canada, and prior
+occupations data in the UK. Both of these procedures fail due to
+differences in the how names are recorded across linked datasets. I
+consider missingness here as missing completely at random (MCAR),[^7]
+easily dealt with through multiple imputation procedures. The second
+form of missingness combines elements of missing at random (MAR) and
+missing not at random (MNAR). For data on prior professions in the UK,
+there is full information for MPs present in Parliament through the time
+period 1979-1997. Since time is a fully observed variable in the data,
+and we have complete knowledge of the data collection schedule, the
+missingness is dependent on observed data and it is therefore reasonable
+to assume data missing at random. In the supplementary information (S3),
+I provide comparative results from logistic models with listwise
+deletion. The results are little changed, except in some circumstances
+where non-random unit selection (Ireland) reduces observations by 51
+percent, and attenuates the association with speech.
+
+
+[^6]: See @tbl-missing. There is no source in the Irish case to trace
+    whether TDs had been staffers before entering parliament so I omit
+    this variable from the Irish case.
+
+[^7]: See @rubin1976.
+
+\singlespacing
+
+```{r, echo=FALSE, warning=FALSE,message=FALSE}
+#| label: "tbl-missing"
+#| tbl-cap: "Rates (%) of missingness for control variables across legislatures"
+
+#read in
+load(paste0(here::here(),"/drafts/tables/analysis.rds"))
+
+library(knitr)
+library(kableExtra)
+
+missingness$Australia<-gsub(" %","",missingness$Australia, fixed = T)|>as.numeric()
+missingness$Canada<-gsub(" %","",missingness$Canada, fixed = T)|>as.numeric()
+missingness$Ireland<-gsub(" %","",missingness$Ireland, fixed = T)|>as.numeric()
+missingness$Ireland[1]<-100
+missingness$`United Kingdom`<-gsub(" %","",missingness$`United Kingdom`, fixed = T)|>as.numeric()
+
+
+ 
+
+missingness |>
+  kbl(
+    booktabs = TRUE,
+    align = c("l", "c", "c", "c", "c")
+  )
+
+readr::write_csv(
+  missingness,
+  paste0(here::here(), "/drafts/tables/missing_obs.csv")
+)
+```
+
+\doublespacing
+
+The data on educational background requires more careful consideration.
+Given that the source for MP education outside of Australia is wikidata,
+one reason for the absence of educational information for certain MPs
+would be a relative lack of prominence in politics. This is partially
+reflected in the data I have on their political careers in terms of
+tenure and leadership, and is therefore predictable in multiple
+imputation. Another contributing factor is temporal: MPs who were born
+or active in earlier periods may lack documented educational backgrounds
+simply because they predate resources like Wikipedia. In this context,
+temporal data can be used to model the missingness of educational
+information. However, there are other sources of missingness that are
+more challenging to predict using the available model data. For
+instance, MPs without prestigious educational backgrounds may be less
+inclined to disclose or publicize their educational histories.
+Conversely, individuals with degrees from elite institutions are more
+likely to ensure that this information is widely known. This suggests
+that the missingness may also depend on unobserved variables related to
+educational attainment itself, indicating a classic missing not at
+random (MNAR) mechanism. I therefore urge caution with
+interpreting education coefficients and in assessing their utility as
+controls, in proportion to the extent of missingness.  In sum, while the
+number of co-explanatory variables are still relatively sparse, the 
+multiple imputation design allows for the inclusion of long time series 
+while retaining as many co-explanatory variables as possible. This suits
+the scope of the research design, which aims to assess lifetime
+individual career  progression. Rich cross-sectional or time series data
+could better explain the contemporary strategic factors explaining
+specific events of ministerial selection, but their inclusion in this
+analysis would shorten the time period and induce post-treatment bias.
+
+I used predictive mean matching [@vanbuuren2018; @little2019] to impute
+missing data using the `mice` package in R [@buuren2011]. Predictive
+mean matching leverages complete cases to generate a set of candidate
+values from similar units to predict the value of the missing target
+variable. It imputes only from observed values of the target variable,
+thereby avoiding the creation of implausible imputations such as
+negative ages or interpolated values of binary variables. For each
+country dataset, I created 100 fully imputed datasets, and applied
+modelling procedures. After estimation, I pooled regression coefficient
+estimates and standard errors using Rubin's rules [@rubin2004] to obtain
+averaged coefficients and total variance estimates.
+
+\singlespacing
+
+```{r, results='asis'}
+##| label: "tbl-poisson"
+cat<-readLines(paste0(here::here(),"/drafts/tables/mi_poisson.tex"))
+
+cat(gsub("[ht!]", "", cat, fixed=T ), sep = '\n')
+
+```
+
+\doublespacing
+
+**Study 1: Comparative results with meta analysis.** The first study
+tests the first hypothesis, the association between first-term
+speechmaking and career ministerial selection in Australian House of
+Representatives, the Canadian House of Commons, the Irish Dáil Éireann,
+and the UK House of Commons. The study applies a modified Poisson
+regression with meta analysis [@barros2003; @zou2004] to produce a
+comparative estimate. The purpose of this particular model specification
+is twofold. First, it aims to estimate probability scale changes, rather
+than log-odds changes, which is the output of more commonly used
+logistic regression models. This is because log-odds models require the
+post-estimation specification of covariate levels to produce marginal
+effects on the probability scale; specifications for which comparable
+equivalents may not be available across datasets. Second, the modified
+poisson regression is widely used in studies of relative risk, which in
+turn are well suited to meta analysis. Its linear model specification is
+as follows:
+
+$$
+\log\left(  \lambda_i  \right) = \alpha + \beta X_i + \boldsymbol{\gamma}^\prime \mathbf{Z}_i  + \delta C_i + \theta P_i +\psi T_i
+$$
+
+where $\lambda_i$ is the rate parameter; $\alpha$ is a constant; $\beta$
+is the the coefficient on $X_i$, which is the number of speeches given
+by each legislator per year, standardised within each legislature;
+$\boldsymbol{\gamma}$ is a series of coefficients on additional
+explanatory variables $\mathbf{Z}_i$, including study at elite
+universities and schools, prior political staffing experience (except in
+Ireland), gender, and age of entry into the legislature. The terms
+$\delta C_i$ and $\theta P_i$ denote party and parliamentary term fixed
+effects respectively, while $\psi T_i$ is the coefficient on an exposure
+variable, taken as the log of the length of the parliamentary term
+served by each member (or the period up to promotion, whichever is
+shortest) and entered into the regression formula as a covariate.
+
+White's Heteroskedasticity Consistent (HC) sandwich estimator @white1980
+was applied to adjust for over-estimation of standard errors in a binary
+outcome setting, following @barros2003. Because overdispersion can
+indicate excessive variability or model misspecification even with
+robust standard errors, testing for it ensures the modified Poisson
+regression appropriately fits the binary data and that estimates and
+inferences are valid. The tests showed that overdispersion ($\theta >1$) was not
+present in model fits (Australia: $\theta$ = 0.51, p>0.99; Canada: $\theta$ = 0.60, p>0.99; Ireland: $\theta$ = 0.60, p>0.99; UK: $\theta$ = 0.41, p>0.99). In the supplementary information, conventional logistic models with listwise deletion are provided. While the number of observations are substantially reduced, the results are substantively similar (S6).
+
+```{r}
+#| fig-cap: "Study 1 --- Forest Plot of Relative Risk by Country, Including Meta-Analytic Summary Estimate and 95% Confidence Intervals"
+#| label: "fig-rr"
+#| fig-height: 5
+#| fig-width: 8.5
+
+library(metafor)
+forest(
+  meta_analysis,
+  at = log(c(0.5, 1, 2, 3, 4)),
+  atransf = exp,
+  xlab = "Relative Risk (RR)",
+  slab = rr_results$Study_Label,
+  addpred = T
+)
+text(0.92,5.4, "Relative Risk [95% CI]", pos = 2, font = 2)
+
+```
+
+Applying the multiple imputation procedure to account for missing data
+described above, @tbl-poisson gives the comparative results by country.
+Across each country, the speech term is positive and significant,
+indicating a substantive associative relationship between the rate of
+speech and ministerial selection. Results for pre-parliamentary
+co-explanatory variables are also listed. In all cases, the younger a
+legislator is before entering the legislature, the more likely they are
+to become a minister. Likewise the exposure variable which is
+term-length captures legislators selected for ministerial office early,
+before the end of their first parliamentary term. There are mixed
+results for gender. While there was no difference between men and women
+in Australia and Ireland, women were more likely to become a minister in
+Canada and the United Kingdom, suggesting bipartisan efforts to improve
+women's representation in the ministry. Accounting for other factors,
+former staffers were no more or less likely to become ministers than
+those with other pre parliamentary professional experience. Finally, the
+effect of elite education was mixed. Attendance at elite universities
+was associated with increased likelihood of selection in Australia and
+Canada, while in the United Kingdom the effect of elite education was
+restricted to attendance of public schools.
+
+Turning to substantive effects, the results of a meta analysis show
+comparable increase associated with a one standard deviation increase in
+speech on the probability of career-long ministerial selection of 27 per
+cent \[95% CI: 17, 36\]. A cross-study summary effect from pooled model
+estimate was estimated using the `metafor` package in R
+[@viechtbauer2010]. The restricted maximum likelihood (REML) estimator
+was used to estimate the between-study variance $\tau^2$ and to derive
+the overall effect size. REML provides unbiased estimates of variance
+components by adjusting for the degrees of freedom lost due to the
+estimation of fixed effects. The Hartung-Knapp-Sidik-Jonkman method
+[@knapp2003; @sidik2002] was applied to fit confidence intervals. This
+estimate is based on the t-distribution and reduces type-1 errors when
+the number of studies is relatively small, as is the case for the
+present study.
+
+The risk ratio for the speech coeficient $(e^\beta)$ and 95% confidence
+intervals are given in @fig-rr. Accounting for sample size, a funnel
+plot test for asymmetry (S3) shows that while the result for Australian
+case appears stronger, its smaller sample size and accompanying larger
+standard error show that it is not outside the expected bounds of the
+meta analytic finding. In addition, the results of leave-one-case-out
+diagnostics show that the meta analytic finding is not driven by a
+single outlier case (S3). An additional specification (S4) of the meta
+analytic model, which specifies the association with a quantile change
+in the rate of speech (from 25th to 75th) show similar results.
+
+```{r}
+#| fig-cap: "Study 2 --- Multinomial analysis of first promotions in the UK House of Commons"
+#| label: fig-multiplot
+#| fig-height: 4
+#| fig-width: 8.5
+
+library(ggplot2)
+
+whip_plot<-ggplot(preds, aes(x, predicted ))+ facet_wrap(~response.level)+
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high), fill = "grey70") +
+  geom_line()+ xlab('ln(Speeches/Year)')+
+  theme_minimal() + scale_y_continuous(limits = c(0,1))
+
+whip_plot
+
+
+
+```
+
+**Study 2: Signal specificity.** In this study I test the second
+hypothesis on specificity of market signals for ministerial selection.
+Parliamentary speech is assessed against selection to the role of whip,
+which in the case of the UK House of Commons does not allow
+parliamentary speech. A multinomial logistic regression was used to test
+the association between speech and promotion to both shadow and
+ministerial party frontbench roles. Because of current limitations of
+multiple imputation, a restricted form model was estimated, omitting
+information on educational and political background. A model without any
+controls or exposure term, as well as a model with full controls and a
+reduced number of observations (S6) show similar differences in
+coefficient size between promotion to whip and minister.
+
+The substantive effects of multinomial logistic regressions are
+calculated relative to effects on changes from the baseline condition
+(remaining as a backbencher) versus the two alternative conditions
+(minister and whip). A positive coeficient relative to the baseline
+category does not guarantee that the predicted probability of becoming a
+whip increases over the range of the variable, because the probability
+is a nonlinear function of all the logits. The `ggaverage` function from
+the `ggeffects` package was used to compute predicted probabilities as a
+function of parliamentary speech and the results are shown in
+@fig-multiplot. The function takes each covariate at their mean values
+or proportions in the dataset. While the marginal effect of speech on
+promotion to whip is greater than its effect on remaining as a
+backbencher, in absolute terms there is no clear relationship between
+speechmaking and selection to become a whip. On the other hand, just as
+in Study 1, the relationship between speech and selection to ministerial
+roles is strong and postive. In sum, there is evidence in support of the
+second hypothesis that parliamentary speech operates as a specific
+market signal, and does not impact promotion to roles which do not
+require it.
+
+\singlespacing
+
+```{r}
+#| label: "tbl-segmentation"
+#| tbl-cap: "Study 3 --- Market segmentation in ministerial selection"
+
+ints[is.na(ints)]<-"-"
+
+kbl(ints|>tibble::rownames_to_column(" "),
+    booktabs = T,
+    align = "lcccc")|>
+  kable_styling(position = "center")|>
+  column_spec(4, bold = c(F,F,F,F,T))|>
+  add_footnote("Note: Each cell shows the coeficient and standard error (in parentheses) of the interaction term indicated in the column and row names. Significant coefficients are highlighted in bold (p<0.05). The number of observations for each country are: Australia: 217, Canada: 2,251, Ireland: 589, United Kingdom: 1,467. Explanatory variables for all models were: staffer, elite university, elite school, ageat entry, gender, log of first term length, parliamentary term at entry, and political party. Information on political staffing experience was excluded from the Irish case due to lack of data. Ministerial selection in the United Kingdom includes promotion to both ministerial and shadow ministerial appointments. See Table 2 for rates of imputation by each variable and country.",
+               notation = "none", threeparttable=T)
+
+
+```
+
+\doublespacing
+
+**Study 3: Market segmentation.** Finally, the third hypothesis predicts
+that in the presence of discrimination, party leaders will set different
+reward structures for different subgroups of legislators. Tests for
+heterogeneous effects were applied for age, elite education, staffing
+experience, and gender. The results are indicative of a null effect and
+are shown in @tbl-segmentation. The coeficients reported are two-way
+interactions between the indicated term and logged speeches per year.
+Each coeficient is taken from 100 pooled linear probability models via
+multiple imputation including the same covariates as Study 1. The full
+model results are given in the supporting information (S7). There is one
+significant result, which is the interaction between the rate of speech
+and age in the Irish Daíl. However, since the threshold for significance
+is 0.05 and there are 20 coeficients, a single significant result is the
+expected number of false positives given null associations in each cell.
+Of course, a uniform finding of returns to speech across gender, education and age in no way refutes the existence of discrimination in ministerial selection [see for example: @curtin2022;@oneill2019].
+
+In summary, the analysis finds strong evidence for parliamentary speech
+as a job market signal in the Australian House of Representatives, the
+Canadian House of Commons, the Irish Dáil Éireann, and the UK House of
+Commons. The second study shows that this effect is specific to
+ministerial and shadow ministerial positions, but not to whips in UK
+House of Commons. Finally, there is no evidence for market
+discrimination on the basis of sex, age, or prior experience.

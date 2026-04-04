@@ -1,0 +1,258 @@
+---
+bibliography: references.bib
+#
+# format:
+#   pdf:
+#     number-sections: true
+#     colorlinks: true
+# header-includes:
+#   - \usepackage{setspace}
+#   - \doublespacing
+---
+
+The theory developed here builds on prior literature by incorporating
+the institutional design of the Westminster system and legislative
+activity to provide an additional explanation for both parliamentary
+debate and ministerial selection. The theory also predicts that
+speechmaking should be specifically relevant where the speech is a
+requirement for the role. Where the role does not require a politician
+to speak (for example, by convention whips in the UK House of Commons
+are prohibited from speaking in the chamber) there will be no
+association between participation in legislative speech and ministerial
+selection. Finally, the theory hypothesises that if ministerial
+selection is discriminatory, party leaders will set different reward
+structures for parliamentary speech across different socio-demographic
+groups.
+
+@spence_job_1973 proposes a mechanism for job market signaling in terms
+of education in a labour market that pays a set amount more for
+graduates than non-graduates. Candidates then optimize their level of
+education according to their ability. Where a stable separating
+equilibrium exists, less able students will conclude that higher pay is
+not worth the effort of obtaining a degree, while more able students
+will complete the degree, thus signaling their superior productivity to
+employers.[^2] Spence also showed that visible immutable characteristics
+(such as gender) can create independent and divergent job markets, where
+employers reward the same signal differently for different groups,
+leading to stable but unequal hiring practices, even in spite of
+evidence that two groups may be of equal average ability. In the
+original study, Spence chooses education as key components of the
+argument, but these concepts are generalisable to market signals and
+fixed personal characteristics respectively [@spence_job_1973, p. 369].
+This paper adapts Spence's core intuitions to apply to the theory of ministerial 
+selection, rather than providing a formal extension of his model.
+
+[^2]: The model also explores the role of employer's prior beliefs about
+    the relationship between job market signals and productivity, which
+    may be inefficient but self-confirming. For example an employer may
+    over-value (or value too little) education as a predictor of
+    productivity, so candidates of all abilities will invest (or not
+    invest) in education, regardless of their academic ability. This can
+    lead to lower level equilibrium traps.
+
+Before applying signaling theory to the ministerial job market, it is
+important to specify boundaries around its applicability and limits to
+its explanatory power. Signaling theory is now extensive in the
+management and organisational literature [@connelly2011; @connelly2025],
+and three principles for its application have emerged. First, a signal
+must be visible and received as such by a decision maker; a signal that
+is not seen cannot be effective [@connelly2011]. To justify the
+application of a signaling model to ministerial selection in Westminster
+systems, I argue that parliamentary speech is both visible and widely
+appreciated as an asset for ministerial performance.
+
+Second, signals must be proxy indicators of latent qualities that are
+harder to observe. That is, easily visible activities such as
+parliamentary debate are downstream of qualities such as intelligence,
+extroversion, political nous, and commitment to public service. It is
+important to emphasise that this theory focuses on first-term MPs, who
+are comparatively unknown to both the parliament and their party's
+leadership; not only are the inner qualities of new MPs hidden to the
+researcher, they are also not known to party leaders. Of course some MPs
+will be better known to their party leaders than others, and I control
+for some of the observable indicators of likely patronage such as
+political experience, elite education, gender and age in the analysis
+section.
+
+Third, signal senders (first term MPs) must be free to choose between
+sending and not sending the signal. This assumption is in conflict with
+the delegation model of parliamentary speech [@Proksch:2012], which
+assumes that backbench MPs do not choose to speak, rather that speech is
+delegated to them by the party leader. I argue instead that the
+micro-foundations of parliamentary speech in Westminster systems allows
+sufficient agency for individual parliamentarians to speak broadly on
+their own terms.
+
+The delegation model implies first that MPs' freedom to access the floor
+is strongly curtailed by the leadership. This is true in high-profile
+debates, but is clearly not always the case as there are many examples
+of UK MPs rising to speak in direct contradiction of their party
+leadership [@slapin2018]. The second implication is that MPs will always
+speak when called, even though many MPs choose to spend their time away
+from the chamber, either in committees, in constituency service, or
+other extra-parliamentary work [@searing1994; @heitshusen2005].
+
+Another assumption of the delegation model is that MPs who wish to speak
+more may do so by occupying ideological positions that are closer to the
+party line. In Westminster systems, MPs might be constrained to toe the
+line when voting [@spirling_uk_2007], but they are substantially less
+ideologically constrained in their speech and it is perfectly possible
+to scale intra-party ideology from speeches [@lauderdale2016;
+@schwarz2017; @ogrady2019]. In fact, UK MPs are more likely to speak in
+debates in which they disagree with their party leadership
+[@slapin2018]. Therefore, I argue that in Westminster systems, most
+first-term MPs have sufficient agency to choose when to speak (and when
+not to) such that an MP could quickly gain a reputation as a keen
+parliamentarian.
+
+<!-- Of course, -->
+
+<!-- artificial manipulation of signals may be possible in experimental -->
+
+<!-- settings, but as per @spence_job_1973, signals and their rewards operate -->
+
+<!-- in equilibrium and employers may change their reward structures if they -->
+
+<!-- feel existing signals do not convey useful information. -->
+
+Fourth, signals should imply differentiating costs on market
+competitors. In the case of ministerial selection, speechmaking should
+be less costly to some and more costly to others. Here, we must make an
+assumption that this is in fact the case, with support from external
+literature. Studies of social psychology correlate fear of public
+speaking with perceived novelty,[^3] subordinate status, feelings of
+conspicuousness, negative prior history [@beatty1988], and female gender
+or self-perception of a high or soft voice [@furukawa2014;
+@marinho2017].[^4] Total speaking time in groups is correlated with
+extraversion, intelligence, openness to experience, as well as
+situational factors such as assignment to an operator role in a group
+activity [@maclaren2020]. Outside of the social psychology literature,
+legislative activity correlates with campaign spending, indicating that
+acuity in fundraising also applies to lawmaking [@jung2022]. Since
+legislators often rely on staff to provide content for speeches, we
+might assume that the capacity to hire effective staff for this task is
+also a sign of political competence. Insider legislators who are privy
+to privileged information might also be at a distinct advantage,
+especially if divulging this information to the plenary justifies longer
+and more frequent speeches.
+
+[^3]: A trait observed and depicted in Anthony Trollope's Novel Phineas
+    Finn – **XXVI** “The First Speech”
+
+[^4]: I return to gender and other individual differences in Hypothesis
+    3.
+
+I provide two arguments for legislative speech as a job market signal
+particular to Westminster systems. The first follows an institutional
+logic: Westminster systems have limited *ex post* constraints on
+ministerial behaviour, require ministers to be drawn only from sitting
+members of Parliament, and require that ministers represent their
+party's policy positions via parliamentary speech. While the United
+Kingdom is unusual among democracies typically described as
+'Westminster' in having almost no formal constraints on any government
+commanding a majority in the House of Commons, all Westminster
+democracies have limited separation of powers, relative to
+non-parliamentary systems, and particular focus is placed by parties on
+reducing adverse selection (as opposed to moral hazard) by screening
+'good types' [@fearon_electoral_1999; @stromdelegation2003] to execute
+public policy effectively and accountably.
+
+Westminster systems also follow the principle of responsible government.
+This has two implications for ministerial selection. First, ministers
+must be selected from parliament and in practice almost always from the
+governing party or coalition. Because of this and because of the need to
+reduce adverse selection of ministers, MPs spend a comparatively long
+amount of time in the legislature before being promoted to positions of
+authority [@de_winter_parliamentary_1991, p. 48]. This extended period
+of screening [@saalfeld2003,p.629] gives scope and potential for
+parliamentary activity to act as a screening mechanism or job market
+signal.
+
+Once selected, ministers are required to make speeches and defend party
+policy in government. In Ireland and the United Kingdom, Questions to
+Ministers—departmental versions of the better known Taoiseach's
+Parliamentary Questions or Prime Minister's Questions—form the bulk of
+the day-to-day scrutiny of government policy. Australian Question Time
+and Canadian Question Period function slightly differently: the
+government fields questions on all matters of policy and the prime
+minister delegates questions to ministers where necessary. In all cases,
+competent parliamentary debate in a highly adversarial environment is a
+key indicator of ministerial performance. For these institutional
+reasons, we might infer that party leaders look for demonstrated skill
+in parliamentary speech as one criterion for ministerial selection.
+
+The second argument follows a more direct and instrumental logic:
+speechmaking is a job market signal because politicians believe it to be
+so. All that is required for an action to function effectively as a job
+market signal is that potential employers respond to the action in order
+to make recruitment decisions. Importantly, the employer's expectations
+about a signal need not convey any direct information about a
+candidate's effectiveness in a given role, and employers may over- or
+under-estimate the importance of any given signal in shortlisting
+candidates. Speechmaking therefore may not truly separate good
+candidates from bad candidates. But since party leaders believe that
+debating skill is an important indicator of ministerial performance,
+potential candidates compete for promotion on that basis.
+
+According to @bagehot1894 [p. 132]: "A minister who succumbs to the
+House,—who ostentatiously seeks its pleasure,—who does not try to
+regulate it,—who will not boldly point out plain errors to it, seldom
+thrives." Julian Critchley — a former UK Conservative MP and political
+commentator — argued that the ambitious Tory should speak regularly, not
+to be discouraged by a lack of interest in their participation, or that
+the potential audience is small. The principal reason for doing so is
+that the "whips are paid to listen and report back \[to party leaders\]
+and it is upon their good opinion that the aspirant for office will
+depend" [@critchley1978get, p. 469]. This assertion of the importance of
+debate and parliamentary skills provides justification for the
+hypothesis that ambitious new MPs should participate in parliamentary
+debate, either to showcase their skills, or to learn the trade:
+"Politics, like show business and the church, is a performing art. We
+are as good as our last speech: some of us are even better"
+[@critchley1978get, p. 469]. According to Margaret Thatcher: "Norman
+\[Tebbit\] was also one of the Party's most effective performers in
+Parliament and on a public platform. The fact that the Left howled
+disapproval confirmed that he was just the right man for the job. He was
+someone they feared" [@thatcher1993, p.317]. Therefore, the primary
+hypothesis is that:
+
+> H1: Increased legislative speech is associated with increased
+> probability of ministerial selection.
+
+Crucial to the claim of the particular importance of debate as a job
+market signal is that it is seen as an important indicator of
+ministerial performance. In this way, we might see speechmaking as a
+general purpose predictor of promotion to the frontbench. However, the
+UK Parliament has an unusual convention that the role of whip prohibits
+holders from making speeches. Therefore, if parliamentary speech
+predicts selection to ministerial roles but not whip roles, we have
+evidence to suggest that recruitment to the two roles function as
+separate markets, in which parties value speechmaking as a signal in one
+role, but not the other. Therefore, the theory also predicts that
+speechmaking should be specifically relevant where the speech is a
+requirement for the role, bolstering the interpretation of speech as a
+role specific job market signal:
+
+> H2: Parliamentary speech correlates with selection to roles which
+> require it, but not to roles which do not.
+
+Finally, signaling theory guides us to test the extent to which job
+market signals function differently for people from different
+demographic and political backgrounds. The legislative speech of men and
+women has been the topic of several studies, finding that women speak
+less [@Back:2014; @back2021] and are more often interrupted than men
+when they do [@jacobi2017; @vallejovera2022; @miller2023]. In the sample
+of first term legislators, men speak more frequently than women in
+Australian House of Representatives (78 speeches per year versus 66),
+the Irish Dáil Éireann (158 versus 148), the UK House of Commons (61
+versus 50), but not in the Canadian House of Commons (41 versus 47).
+Signaling theory expects that leaders may offer different reward
+structures across different groups in the population, particularly if
+certain groups are discriminated against [@spence_job_1973]. It is
+important to test whether the return to speech differs by gender, age,
+or professional background consistent with signaling theory's
+expectation of differentiated rewards. Therefore, I test for
+heterogeneous effects:
+
+> H3: The association between parliamentary speech and ministerial
+> selection will vary across population subsets.

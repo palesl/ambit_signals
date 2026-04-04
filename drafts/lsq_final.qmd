@@ -1,0 +1,83 @@
+---
+title: "Parliamentary Debate and Job Market Signaling in Westminster Systems"
+
+# thanks: "Comments and suggestions welcome. For helpful feedback and guidance on the project I thank Jon Slapin, Daina Chiba, Keith Dowding, Fernando Casal-Bertoa, Peter John, Shane Martin, Jill Sheppard, Matt Kerby, David Sanders, Chris Hanretty, Marija Taflaga, anonymous reviewers and participants at APSA 2016 in Philadelphia. This research was supported 
+# by the Australian Research Council (DP210101121; DP230100864). "
+
+
+# author:
+#   - name: Pat Leslie
+#     url: patrick.leslie@anu.edu.au
+#     id: School of Politics and International Relations, Australian National University
+
+abstract: "\\noindent This article examines parliamentary speech as a job-market signal in Westminster systems, where ministers are selected from the legislature under conditions of informational asymmetry. Building on signaling theory, it argues that party leaders use visible, effortful parliamentary activites—such as frequent speechmaking—as proxies for latent qualities like political aptitude and commitment. Using data from Australia, Canada, Ireland, and the UK, it finds that a one standard deviation increase in first-term speech rate is associated with a 27% [95% CI: 19, 36] increase in the risk of ministerial promotion. The relationship is role-specific (predicting ministerial but not whip appointments) and robust to confounds such as elite education, gender, and prior experience. These findings contribute to the literatures on ministerial selection and parliamentary debate by reframing parliamentary speech as a strategic investment. They also challenge critical conceptions of the Westminster model by showing how fused executive–legislative dynamics shape ministers' career incentives and institutional understanding.\\newline
+
+
+
+\\noindent \\textbf{Keywords:} Ministerial Selection; Parliamentary Debate; Westminster Systems; Meta-analysis"
+
+keywords:
+  - Ministerial Selection
+  - Westminster Systems
+  - Parliamentary Debate
+  - Meta-analysis
+  
+
+# bibliography: references.bib
+
+format:
+  pdf: #latex: # use latex for file submission
+    keep_tex: true
+    template-partials:
+      - title.tex
+    #- before-body.tex
+    # cite-method: biblatex
+    biblatexoptions: maxbibnames=99, style=nature, terseinits=true, date=year
+    number-sections: true
+    colorlinks: true
+    fontsize: 12pt
+
+
+header-includes:
+  - \usepackage{setspace}
+  - \usepackage[margin=1in]{geometry}
+  - \usepackage{booktabs}
+  - \usepackage{tabularx}
+  - \usepackage[table,xcdraw]{xcolor}
+  - \usepackage{threeparttablex} 
+  - \usepackage{libertinus-otf}
+  - \usepackage{amsmath}
+
+execute:
+  echo: false
+  warning: false
+  message: false
+  
+
+---
+\newpage
+
+# Introduction
+
+{{< include intro.qmd >}}
+
+# Theory: Speech and the Market for Ministers
+
+{{< include theory.qmd >}}
+
+# Data
+
+{{< include data.qmd >}}
+
+# Evidence for signaling in ministerial job markets
+
+{{< include analysis.qmd >}}
+\singlespacing
+# Conclusion: Legislatures and executives; representation and governance
+
+\doublespacing
+{{< include conclusion.qmd >}}
+
+
+\singlespacing
+# References {.unnumbered}

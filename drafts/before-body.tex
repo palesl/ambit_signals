@@ -1,0 +1,20 @@
+$if(has-frontmatter)$
+\frontmatter
+$endif$
+$if(title)$
+$if(beamer)$
+\frame{\titlepage}
+$else$
+\maketitle
+$endif$
+$if(abstract)$
+\begin{abstract}
+\noindent $abstract$
+\end{abstract}
+$endif$
+$if(keywords)$
+ \noindent \textbf{Keywords:} $for(keywords)$$keywords$$sep$; $endfor$
+ $endif$
+$endif$
+\doublespacing
+\newpage

@@ -1,0 +1,13 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+data/hansard/
+data/ireland ministers/
+data/model_output/
+data/uk_ministerial_appointments/
+data/uk_occupation/
+drafts/old/
+*.DS_Store
+drafts/tables/analysis.rds
+drafts/tables/SI.rds

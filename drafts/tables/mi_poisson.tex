@@ -1,0 +1,33 @@
+\begin{table}[ht!] \centering 
+\caption{Study 1 --- Comparative Results}
+\label{tbl-poisson}
+\begin{tabular}{@{\extracolsep{5pt}}lcccc} 
+\\[-1.8ex]\hline 
+\\[-1.8ex] 
+ & Australia & Canada & Ireland & United Kingdom \\ 
+\hline \\[-1.8ex] Std(Speeches/Year) & 0.393$^{***}$ & 0.263$^{***}$ & 0.251$^{***}$ & 0.213$^{***}$  \\
+ & (0.1) & (0.031) & (0.064) & (0.026)  \\
+Elite University & 0.335$^{*}$ & 0.222$^{*}$ & 0.393$^{ }$ & 0.064$^{ }$  \\
+ & (0.142) & (0.095) & (0.393) & (0.045)  \\
+Elite School & 0.259$^{ }$ & $-$0.189$^{ }$ & $-$0.243$^{ }$ & 0.202$^{**}$  \\
+ & (0.198) & (0.178) & (0.361) & (0.068)  \\
+Former Staffer & 0.068$^{ }$ & 0.03$^{ }$ &   & 0.021$^{ }$  \\
+ & (0.145) & (0.095) &   & (0.106)  \\
+Female & $-$0.115$^{ }$ & 0.136$^{*}$ & $-$0.069$^{ }$ & 0.143$^{**}$  \\
+ & (0.18) & (0.064) & (0.177) & (0.045)  \\
+Age of Entry & $-$0.032$^{***}$ & $-$0.024$^{***}$ & $-$0.031$^{***}$ & $-$0.028$^{***}$  \\
+ & (0.009) & (0.003) & (0.007) & (0.003)  \\
+Ln(Term Length) & $-$0.583$^{***}$ & $-$0.314$^{***}$ & $-$0.423$^{***}$ & $-$0.19$^{***}$  \\
+ & (0.106) & (0.017) & (0.047) & (0.018)  \\
+Intercept & 4.245$^{***}$ & 2.092$^{***}$ & 1.661$^{}$ & 1.122$^{***}$  \\
+ & (0.806) & (0.32) & (0.952) & (0.271)  \\
+\midrule
+Observations & 217 & 2251 & 589 & 1467  \\
+Mean AIC & 369.1 & 3037.8 & 879.9 & 2524.5  \\
+Likelihood Ratio Test & 28.8$^{*}$ & 508.7$^{***}$ & 87.6$^{***}$ & 162.4$^{***}$  \\
+\\[-1.8ex]
+Cohort and Party Controls        & Yes  & Yes & Yes & Yes \\
+\hline \\[-1.8ex] 
+\multicolumn{5}{p{\dimexpr\linewidth-2\tabcolsep-2\arrayrulewidth}}{Note: All models are modified Poisson regressions with White's (1980) robust standard error estimator. Each column shows summaries of 100 multiple imputations of the analysis data, combined using Rubin's rules (2004). The UK model predicts promotion to both ministerial and shadow ministerial appointments. Standard errors in parentheses, $^{*}$p$<$0.05; $^{**}$p$<$0.01; $^{***}$p$<$0.001}. \\
+\end{tabular}
+\end{table}
