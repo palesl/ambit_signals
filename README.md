@@ -60,4 +60,4 @@ Scripts `R/00_helpers.R`, `R/01_career_data.R`, `R/001_preprocessing_fuzzy_match
 - **Free Votes in the House of Commons, 1979–1997** — [doi.org/10.5255/UKDA-SN-4056-1](http://doi.org/10.5255/UKDA-SN-4056-1)
 - **parlparse** — [parser.theyworkforyou.com](https://parser.theyworkforyou.com)
 
-Researchers wishing to replicate the data production stage are welcome to request the raw data files by contacting the author.
+Researchers wishing to replicate the data production stage are welcome to request the raw data files by [contacting me](https://patleslie.net).
