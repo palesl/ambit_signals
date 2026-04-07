@@ -11,3 +11,9 @@ drafts/old/
 *.DS_Store
 drafts/tables/analysis.rds
 drafts/tables/SI.rds
+drafts/intro.qmd
+drafts/analysis.qmd
+drafts/lsq_final.qmd
+drafts/theory.qmd
+drafts/data.qmd
+drafts/conclusion.qmd
