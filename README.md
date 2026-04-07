@@ -1,6 +1,6 @@
 # Parliamentary Debate and Job Market Signaling in Westminster Systems
 
-Replication materials for [*Parliamentary Debate and Job Market Signaling in Westminster Systems*](https://10.1111/lsq.70063), published in *Legislative Studies Quarterly*.
+Replication materials for [*Parliamentary Debate and Job Market Signaling in Westminster Systems*](https://doi.org/10.1111/lsq.70063), published in *Legislative Studies Quarterly*.
 
 This paper examines parliamentary speech as a job-market signal in Westminster systems, where ministers are selected from the legislature under conditions of informational asymmetry. Using data from Australia, Canada, Ireland, and the UK, it finds that a one standard deviation increase in first-term speech rate is associated with a 27% increase in the risk of ministerial promotion.
 
