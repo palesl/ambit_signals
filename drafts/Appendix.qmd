@@ -1,6 +1,6 @@
 ---
 title: "Parliamentary Debate and Job Market Signaling in Westminster Systems"
-subtitle: "Supplementary Information"
+subtitle: "Supporting Information"
 # abstract: \noindent This appendix reports data collection procedures and descriptive statistics, alongside X sets of additional results.
 format: 
   pdf:
@@ -51,11 +51,29 @@ load(paste0(here::here(),"/drafts/tables/SI.rds"))
 
 # Fuzzy matching procedures to match data sources in the UK and Canada
 
-Fuzzy matching is a helpful technique to improve linkage across different data sources. Below, I provide the procedure taken to match data from UK MPs [@norton1997dissension; @Cowley02] and from Canadian MPs from `lipad` [@beelen2017] to `wikidataid`s, which enables us to collect educational backgrounds through queries to wikidata and link them to the project's datasets.
+Fuzzy matching is a helpful technique to improve linkage across
+different data sources. Below, I provide the procedure taken to match
+data from UK MPs [@norton1997dissension; @Cowley02] and from Canadian
+MPs from `lipad` [@beelen2017] to `wikidataid`s, which enables us to
+collect educational backgrounds through queries to wikidata and link
+them to the project's datasets.
 
-The procedure matched UK MPs on names, filtering only likely matches with the same birth year and sex. In the occupations data, the columns were arranged `name` (a\`lastname, firstname' string \[with a character limit of 10\]), `gen` (gender, 1=male, 2=female), and `dob` (year of birth, '%Y'). In the `legislatoR` dataset, the columns were arranged `name` ('firstname lastname' \[no clippling\]), `birth` (date of birth, '%Y%m%d'), and `sex` (gender, 'male'=male,'female'=female). The data entries were harmonised and joined using `stringdist_inner_join` and the Jaro-Winkler method with a maximum distance threshold of 0.2. @tbl-fuzzy-uk gives a random sample of MPs matched using this method.
+The procedure matched UK MPs on names, filtering only likely matches
+with the same birth year and sex. In the occupations data, the columns
+were arranged `name` (a\`lastname, firstname' string \[with a character
+limit of 10\]), `gen` (gender, 1=male, 2=female), and `dob` (year of
+birth, '%Y'). In the `legislatoR` dataset, the columns were arranged
+`name` ('firstname lastname' \[no clipping\]), `birth` (date of birth,
+'%Y%m%d'), and `sex` (gender, 'male'=male,'female'=female). The data
+entries were harmonised and joined using `stringdist_inner_join` and the
+Jaro-Winkler method with a maximum distance threshold of 0.2.
+@tbl-fuzzy-uk gives a random sample of MPs matched using this method.
 
-For Canadian MPs, the names, dates of birth and sex were harmonised and fuzzy matched using the same method. In both datasets, names were formatted as `lastname, firstname` to avoid mismatches due to variations on first or preferred names. In @tbl-fuzzy-can a random sample of 20 matches are shown.
+For Canadian MPs, the names, dates of birth and sex were harmonised and
+fuzzy matched using the same method. In both datasets, names were
+formatted as `lastname, firstname` to avoid mismatches due to variations
+on first or preferred names. In @tbl-fuzzy-can a random sample of 20
+matches are shown.
 
 ```{r}
 #| label: tbl-fuzzy-uk
@@ -82,7 +100,23 @@ kable(fuzzy_match_can,format = "latex", booktabs = TRUE)|>
 
 # Data on elite education
 
-Using wikidataids for individual MPs provided in the `legislatoR` package @gobel2021, I created wikidata SPARQL queries for MPs in Canada, Ireland and the UK to collect information on educational backgrounds. Educational backgrounds in Australia were sourced from `ausPH` [@leslie2024]. The `sprintf` function below returns a formatted string which allows for the injection of more than 400 ids in a single query. The educational institutions scraped from wikidata were then matched with lists of elite universities (@tbl-elite-unis) and elite schools from the relevant countries (@tbl-elite-schools). Beginning with @tbl-elite-unis, I selected the top ten institutions from the most recent rankings available from the Academic Ranking of World Universities, the Times Higher Education World University Rankings, and the Quacquarelli Symonds (QS) World University Rankings. Added to each university listing were the top universities ranked in Australia and Ireland. These universities were then compressed into a single vector with duplicates removed and abbreviations added before being applied to the educational data.
+Using wikidataids for individual MPs provided in the `legislatoR`
+package @gobel2021, I created wikidata SPARQL queries for MPs in Canada,
+Ireland and the UK to collect information on educational backgrounds.
+Educational backgrounds in Australia were sourced from `ausPH`
+[@leslie2024]. The `sprintf` function below returns a formatted string
+which allows for the injection of more than 400 ids in a single query.
+The educational institutions scraped from wikidata were then matched
+with lists of elite universities (@tbl-elite-unis) and elite schools
+from the relevant countries (@tbl-elite-schools). Beginning with
+@tbl-elite-unis, I selected the top ten institutions from the most
+recent rankings available from the Academic Ranking of World
+Universities, the Times Higher Education World University Rankings, and
+the Quacquarelli Symonds (QS) World University Rankings. Added to each
+university listing were the top universities ranked in Australia and
+Ireland. These universities were then compressed into a single vector
+with duplicates removed and abbreviations added before being applied to
+the educational data.
 
 ```{R,echo=T, eval=F}
 
@@ -105,7 +139,12 @@ sparql_query <- sprintf("
     )
 ```
 
-Using a similar method, @tbl-elite-schools shows several prestigious fee-paying schools for each country. In the United Kingdom, the list includes public schools listed in the Public Schools Act (1868), as well as other prestigious fee-paying schools. In Australia, Canada and Ireland, the list includes fee-paying schools frequently listed as among the most expensive schools in the three countries.
+Using a similar method, @tbl-elite-schools shows several prestigious
+fee-paying schools for each country. In the United Kingdom, the list
+includes public schools listed in the Public Schools Act (1868), as well
+as other prestigious fee-paying schools. In Australia, Canada and
+Ireland, the list includes fee-paying schools frequently listed as among
+the most expensive schools in the three countries.
 
 ```{r}
 #| label: tbl-elite-unis
@@ -129,7 +168,7 @@ university_rankings <- data.frame(
 
 kable(university_rankings,format = "latex", booktabs = TRUE)|>
   kable_styling(latex_options = c("scale_down", "repeat_header"))|>
-  footnote("Top ten universities are displayed for each ranking also including the highest scoring universities from Australia, Canada and Ireland")
+  footnote("Top ten universities are displayed for each ranking, also including the highest scoring universities from Australia, Canada and Ireland")
 
 
 ```
@@ -172,9 +211,9 @@ australia_schools <- c(
   "Sydney Grammar School","Sydney Boys' Grammar School",
   "Melbourne Grammar School",
   "The King's School",
-  "Scotch College, Melbourne","Scotch College Melbourne",
+  "Scotch College, Melbourne",#"Scotch College Melbourne",
   "Geelong Grammar School",
-  "Wesley College, Melbourne","Wesley College Melbourne",
+  "Wesley College, Melbourne",#"Wesley College Melbourne",
   "St Joseph's College, Sydney",
   "St Peter's College, Adelaide",
   "Brisbane Grammar School",
@@ -232,9 +271,17 @@ kable(df_schools, format = "latex", booktabs = TRUE, col.names = c( "Australia",
 
 # Study 1 - Relative risk meta analysis, additional analysis
 
-Here, I present two additional robustness checks to the relative risk meta analysis.
+Here, I present two additional robustness checks to the relative risk
+meta analysis.
 
-@fig-funnel gives funnel plot which compares effect size relative to the central meta-estimate (horizontal) with sample size (vertical). The expectation is that effect sizes with fewer observations have more variance and are therefore more widely distributed at the bottom of the graph. The triangle expresses a pseudo-confidence interval region with bounds equal to $\pm1.96 \text{SE}$, where $\text{SE}$ is given by the value of the y-axis. Points outside the triangle indicate potential outlier cases. As @fig-funnel indicates, no such outliers were found.
+@fig-funnel gives a funnel plot which compares effect size relative to
+the central meta-estimate (horizontal) with sample size (vertical). The
+expectation is that effect sizes with fewer observations have more
+variance and are therefore more widely distributed at the bottom of the
+graph. The triangle expresses a pseudo-confidence interval region with
+bounds equal to $\pm1.96 \text{SE}$, where $\text{SE}$ is given by the
+value of the y-axis. Points outside the triangle indicate potential
+outlier cases. As @fig-funnel indicates, no such outliers were found.
 
 ```{r}
 #| label: fig-funnel 
@@ -248,7 +295,16 @@ regtest(meta_analysis, model = "rma")
 
 ```
 
-@tbl-loo gives a series of estimates for the meta-analytic result, leaving out one study at a time and resulting in four leave-one-out estimates. The first five columns give the estimate (exponentiated), t-values, p-values, and 95% confidence intervals. The tests of study heterogeneity (Q) [see: @viechtbauer2010a; @schmid2020] are not significant at P\<0.05 (Qp).
+@tbl-loo gives a series of estimates for the meta-analytic result,
+leaving out one study at a time and resulting in four leave-one-out
+estimates. The first five columns give the estimate (exponentiated),
+t-values, p-values, and 95% confidence intervals. The tests of study
+heterogeneity (Q) [see: @viechtbauer2010a; @schmid2020] are not
+significant at P\<0.05 (Qp). The funnel plot asymmetry test is not
+significant (t = 1.70, df = 2, p = 0.23), though the limit estimate (b =
+0.18, 95% CI: 0.01, 0.35) suggests a modest downward adjustment to the
+pooled estimate may be warranted if smaller studies are
+over-representing the effect.
 
 ```{r}
 #| label: tbl-loo 
@@ -271,7 +327,23 @@ as_tibble(leave1out_results)|>kable(format = "latex", booktabs = TRUE)
 
 # Study 1 - Relative risk meta analysis, quantiles
 
-While it is not strictly necessary to express speech as the rate of speech relative to the average for that parliamentary term, the rationale is to enable intuitive comparability between legislatures and time periods. A relative risk analysis of a fixed number of speeches would certainly over estimate the effect of speech in Canada, where the average first-term MP makes fewer speeches per year (mean=41) and underestimate the effect in Ireland where the mean number of speeches is 157. For this reason, the analysis makes empirical claims in terms of the effect of a one standard deviation increase. As an alternative specification, I present a version of the analysis which models the difference between the rate of speechmaking at the 75th percentile versus speechmaking at the 25th percentile. The results are substantively similar.
+While it is not strictly necessary to express speech as the rate of
+speech relative to the average for that parliamentary term, the
+rationale is to enable intuitive comparability between legislatures and
+time periods. A relative risk analysis of a fixed number of speeches
+would certainly overestimate the effect of speech in Canada, where the
+average first-term MP makes fewer speeches per year (mean=41) and
+underestimate the effect in Ireland where the mean number of speeches is
+157. For this reason, the analysis makes empirical claims in terms of
+the effect of a one standard deviation increase. As an alternative
+specification, I present a version of the analysis which models the
+difference between the rate of speechmaking at the 75th percentile
+versus speechmaking at the 25th percentile. The results are
+substantively similar. When Australia or Ireland is omitted the
+remaining studies show significant heterogeneity (Qp = 0.012 and 0.017
+respectively), suggesting that the quantile result is more sensitive to
+individual cases than the main standardised analysis, likely reflecting
+the wider interquartile range in those two countries.
 
 ```{r}
 #| label: fig-quantiles
@@ -313,7 +385,11 @@ leave1out_results <- leave1out(meta_analysis_25_75,transf=exp) |>
 
 leave1out_results<-bind_cols(`Study Omitted`=paste("Leave out",meta_analysis[["data"]][["Country"]]), leave1out_results)
 
+
+leave1out_results$pval<-"< 0.0001"
+
 names(leave1out_results)[2:6]<-c("Estimate", "t-value", "p-value", "95% CI LB","95% CI UB")
+
 
 as_tibble(leave1out_results)|>kable(format = "latex", booktabs = TRUE)
 
@@ -345,21 +421,33 @@ log_table
 
 # Study 2 - Multinomial regression full results
 
-```{r, echo=FALSE}
+```{r, echo=FALSE, warning=FALSE,message=FALSE}
 #| label: tbl-multi
 #| tbl-cap: "Multinomial logistic regressions of first promotions to ministerial roles in the United Kingdom"
 library(nnet)
+
+restricted <- multinom(promoted_type~log_n_speeches_per_year+
+                         Female+age_entry+session+
+                         #log(term_length+1)+
+                         party-1, 
+                       data=mod_set_gbr_min_type, 
+                       trace=F)
+
 whips_model<-modelsummary(output="kableExtra",
                           list('simple'=simplest_multi, 
                   'controls'=simple_multi,
+                  'restricted'=restricted,
                   'full controls'=full_multi),
                   coef_map = coef_labels, 
                   stars = TRUE, gof_omit = "R2|RMSE",
-                  notes = list("Standard errors in parentheses. ","Ministerial selection includes promotion to ministerial and shadow ministerial roles.", "Party and term fixed effects included."),
+                  notes = list("Standard errors in parentheses. Ministerial selection includes promotion to ministerial and shadow ministerial roles.","Party and term fixed effects included. The Ln(TermLength) coefficient exhibits separation in the multinomial context","due to the mechanical relationship between promotion and observed term length. Inference is drawn from the speech", "coefficients only. A restricted model gives similar effect sizes for the coefficients of interest. In all cases, the Minister", "coefficient is greater than the Whip coefficient."),
              shape = term ~ response:model)|>
   kable_styling(latex_options = "scale_down")
 
 whips_model
+
+
+
 
 ```
 
@@ -452,7 +540,7 @@ modelsummary(output="kableExtra",
 
 ms_uni<-list("Australia"=ms_uni_aus[[2]],
              "Canada"=ms_uni_can[[2]],
-             "Ireland"=ms_uni_can[[2]],
+             "Ireland"=ms_uni_ire[[2]],
              "United Kingdom"=ms_uni_gbr[[2]])
 
 modelsummary(output="kableExtra",
@@ -476,7 +564,7 @@ modelsummary(output="kableExtra",
 
 ms_school<-list("Australia"=ms_school_aus[[2]],
              "Canada"=ms_school_can[[2]],
-             "Ireland"=ms_school_can[[2]],
+             "Ireland"=ms_school_ire[[2]],
              "United Kingdom"=ms_school_gbr[[2]])
 
 modelsummary(output="kableExtra",
@@ -500,7 +588,7 @@ modelsummary(output="kableExtra",
 
 ms_age<-list("Australia"=ms_age_aus[[2]],
              "Canada"=ms_age_can[[2]],
-             "Ireland"=ms_age_can[[2]],
+             "Ireland"=ms_age_ire[[2]],
              "United Kingdom"=ms_age_gbr[[2]])
 
 modelsummary(output="kableExtra",
@@ -518,27 +606,62 @@ modelsummary(output="kableExtra",
 
 # Screening for early 20th Century data completeness and providing post-1945 results
 
-The question of long-run data reliability was a concern in drafting this paper, particularly where data reaches back into the early 20th and even 19th Centuries. For ministerial appointments data, there is considerable drop-off in coverage as we go back in time. In the case of Australia, the time period is limited to the source of Hansard House of Representatives (1998-), while an adequate record of both ministerial and shadow ministerial appointments goes much further back. In the case of Great Britain, Hansard data is available from various sources back to the early 19th Century, but reliable ministerial appointments data is more limited, for which we have a credible source back to 1979 [@slapin2018], allowing for the analysis of first-term speech data back to 1974. The cases of Ireland and Canada are more complex in that the ministerial data ostensibly cover the entire period of the speech record, but closer examination shows that ministerial data is somewhat more limited. In this appendix I show the decision making process for left truncating data from Canada and Ireland to ensure adequate coverage of ministerial selection data.
+The question of long-run data reliability was a concern in drafting this
+paper, particularly where data reaches back into the early 20th and even
+19th Centuries. For ministerial appointments data, there is considerable
+drop-off in coverage as we go back in time. In the case of Australia,
+the time period is limited to the source of Hansard House of
+Representatives (1998-), while an adequate record of both ministerial
+and shadow ministerial appointments goes much further back. In the case
+of Great Britain, Hansard data is available from various sources back to
+the early 19th Century, but reliable ministerial appointments data is
+more limited, for which we have a credible source back to 1979
+[@slapin2018], allowing for the analysis of first-term speech data back
+to 1974. The cases of Ireland and Canada are more complex in that the
+ministerial data ostensibly cover the entire period of the speech
+record, but closer examination shows that ministerial data is somewhat
+more limited. In this appendix I show the decision making process for
+left truncating data from Canada and Ireland to ensure adequate coverage
+of ministerial selection data.
 
-In both cases, the data were aggregated at the parliamentary term level and the proportions of MPs with ministerial appointments in each term were calculated. In @tbl-canSessionSum and @tbl-ireSessionSum, a clear jump from minimal coverage (for example, only PMs/TDs) to a more fullsome coverage of the whole ministry was detected, thus providing sufficient rationale for left-truncating the data in Ireland from 1919 to 1948 (until 2011), and in Canada from 1901 to 1905 (also until 2011).
+In both cases, the data were aggregated at the parliamentary term level
+and the proportions of MPs with ministerial appointments in each term
+were calculated. In @tbl-canSessionSum and @tbl-ireSessionSum, a clear
+jump from minimal coverage (for example, only PMs/TDs) to a more
+complete coverage of the whole ministry was detected, thus providing
+sufficient rationale for left-truncating the data in Ireland from 1919
+to 1948 (until 2011), and in Canada from 1901 to 1905 (also until 2011).
 
 ```{r, results='asis'}
-cat<-readLines(paste0(here::here(),"/drafts/tables/can_session_summary.tex"))[-c(1:2)] 
+cat<-readLines(paste0(here::here(),"/drafts/tables/can_session_summary.tex"))[-c(1:2, 50)] 
 cat(gsub("[ht]", "", cat, fixed=T ), sep = '\n')
 ```
 
 ```{r, results='asis'}
-cat<-readLines(paste0(here::here(),"/drafts/tables/ire_session_summary.tex"))[-c(1:2)] 
+cat<-readLines(paste0(here::here(),"/drafts/tables/ire_session_summary.tex"))[-c(1:2, 38:39)] 
 cat(gsub("[ht]", "", cat, fixed=T ), sep = '\n')
 ```
 
 \newpage
 
-Another concern is that long-run estimates may obscure periods in which the relationship between speechmaking and ministerial appointments does not hold. The data covers long periods in some cases and that parties' and MPs' interpretations of the parliamentary institutions could have changed substantially over time. It is certainly the case that all models need to account for the potential for temporal heterogeneity, and this is achieved through conditioning on the parliamentary term in all cases. That said, it is important that we consider the potential for long-term institutional change while also recognising the statistical limitations of small samples. For this reason, I have re-estimated the relationship between speech and career progression in post-war Canada. @tbl-canPostWar gives the results from the truncated data, showing similar results to the full data, and ensuring that results hold across countries in a more modern political setting.
+Another concern is that long-run estimates may obscure periods in which
+the relationship between speechmaking and ministerial appointments does
+not hold. The data covers long periods in some cases and that parties'
+and MPs' interpretations of the parliamentary institutions could have
+changed substantially over time. It is certainly the case that all
+models need to account for the potential for temporal heterogeneity, and
+this is achieved through conditioning on the parliamentary term in all
+cases. That said, it is important that we consider the potential for
+long-term institutional change while also recognising the statistical
+limitations of small samples. For this reason, I have re-estimated the
+relationship between speech and career progression in post-war Canada.
+@tbl-canPostWar gives the results from the truncated data, showing
+similar results to the full data, and ensuring that results hold across
+countries in a more modern political setting.
 
 ```{r, results='asis'}
 cat<-readLines(paste0(here::here(),"/drafts/tables/mi_poisson_pw.tex"))
-
+cat<-gsub("regressions","regression",cat)
 cat(gsub("[ht!]", "", cat, fixed=T ), sep = '\n')
 
 ```
