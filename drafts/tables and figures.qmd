@@ -1,0 +1,132 @@
+---
+title: "Tables and Figures for: Parliamentary Debate and Job Market Signaling in Westminster Systems"
+author: "Pat Leslie"
+date: "`r Sys.Date()`"
+format: pdf
+editor: visual
+---
+
+This document produces the tables and figures from the article published in LSQ in the order that they appear in the final document.
+
+```{r, echo=FALSE, warning=FALSE,message=FALSE}
+#| label: tbl-sum_stats
+#| tbl-cap: Summary Statistics
+#| 
+library(flextable)
+library(knitr)
+library(kableExtra)
+
+summary_stats<-readRDS(paste0(here::here(),"/drafts/tables/summary_stats.rds"))
+
+kable(summary_stats, format = "latex", booktabs = T, align = "lcccc",) |>
+  kable_styling(latex_options = c("scale_down"))|>
+  footnote("Standard deviations in parentheses.")
+ 
+# flextable()|>autofit()|>
+# align(j = 2:5, align = "center", part = "all")
+```
+
+\newpage
+
+```{r, echo=FALSE, warning=FALSE,message=FALSE}
+#| label: "tbl-missing"
+#| tbl-cap: "Rates (%) of missingness for control variables across legislatures"
+
+#read in
+load(paste0(here::here(),"/drafts/tables/analysis.rds"))
+
+library(knitr)
+library(kableExtra)
+
+missingness$Australia<-gsub(" %","",missingness$Australia, fixed = T)|>as.numeric()
+missingness$Canada<-gsub(" %","",missingness$Canada, fixed = T)|>as.numeric()
+missingness$Ireland<-gsub(" %","",missingness$Ireland, fixed = T)|>as.numeric()
+missingness$Ireland[1]<-100
+missingness$`United Kingdom`<-gsub(" %","",missingness$`United Kingdom`, fixed = T)|>as.numeric()
+
+
+ 
+
+missingness |>
+  kbl(
+    booktabs = TRUE,
+    align = c("l", "c", "c", "c", "c")
+  )
+
+readr::write_csv(
+  missingness,
+  paste0(here::here(), "/drafts/tables/missing_obs.csv")
+)
+```
+
+\newpage
+
+
+```{r, echo=FALSE,results='asis'}
+##| label: "tbl-poisson"
+cat<-readLines(paste0(here::here(),"/drafts/tables/mi_poisson.tex"))
+
+cat(gsub("[ht!]", "", cat, fixed=T ), sep = '\n')
+
+```
+
+\newpage
+
+```{r, echo=FALSE, warning=FALSE,message=FALSE}
+#| fig-cap: "Study 1 --- Forest Plot of Relative Risk by Country, Including Meta-Analytic Summary Estimate and 95% Confidence Intervals"
+#| label: "fig-rr"
+#| fig-height: 5
+#| fig-width: 8.5
+
+library(metafor)
+forest(
+  meta_analysis,
+  at = log(c(0.5, 1, 2, 3, 4)),
+  atransf = exp,
+  xlab = "Relative Risk (RR)",
+  slab = rr_results$Study_Label,
+  addpred = T
+)
+text(0.92,5.4, "Relative Risk [95% CI]", pos = 2, font = 2)
+
+```
+
+\newpage
+
+```{r, echo=FALSE, warning=FALSE,message=FALSE}
+#| fig-cap: "Study 2 --- Multinomial analysis of first promotions in the UK House of Commons"
+#| label: fig-multiplot
+#| fig-height: 4
+#| fig-width: 8.5
+
+library(ggplot2)
+
+whip_plot<-ggplot(preds, aes(x, predicted ))+ facet_wrap(~response.level)+
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high), fill = "grey70") +
+  geom_line()+ xlab('ln(Speeches/Year)')+
+  theme_minimal() + scale_y_continuous(limits = c(0,1))
+
+whip_plot
+
+
+
+```
+
+\newpage
+
+```{r, echo=FALSE, warning=FALSE,message=FALSE}
+#| label: "tbl-segmentation"
+#| tbl-cap: "Study 3 --- Market segmentation in ministerial selection"
+
+ints[is.na(ints)]<-"-"
+
+kbl(ints|>tibble::rownames_to_column(" "),
+    booktabs = T,
+    align = "lcccc")|>
+  kable_styling(position = "center")|>
+  column_spec(4, bold = c(F,F,F,F,T))|>
+  add_footnote("Note: Each cell shows the coeficient and standard error (in parentheses) of the interaction term indicated in the column and row names. Significant coefficients are highlighted in bold (p<0.05). The number of observations for each country are: Australia: 217, Canada: 2,251, Ireland: 589, United Kingdom: 1,467. Explanatory variables for all models were: staffer, elite university, elite school, ageat entry, gender, log of first term length, parliamentary term at entry, and political party. Information on political staffing experience was excluded from the Irish case due to lack of data. Ministerial selection in the United Kingdom includes promotion to both ministerial and shadow ministerial appointments. See Table 2 for rates of imputation by each variable and country.",
+               notation = "none", threeparttable=T)
+
+
+```
