@@ -36,12 +36,12 @@ source("R/05_analysis.R")
 source("R/06_SI.R")
 ```
 
-### 4. Build the paper and appendix
+### 4. Build the tables and figures, and appendix
 
-Once the scripts have run, render the Quarto documents to reproduce the paper and supplementary information:
+Once the scripts have run, render the Quarto documents to reproduce the paper's tables and figures and the supplementary information:
 
 ```bash
-quarto render drafts/lsq_final.qmd
+quarto render drafts/tables and figures.qmd
 quarto render drafts/Appendix.qmd
 ```
 
