@@ -1,7 +1,12 @@
 ---
 title: "Parliamentary Debate and Job Market Signaling in Westminster Systems"
 subtitle: "Supporting Information"
-# abstract: \noindent This appendix reports data collection procedures and descriptive statistics, alongside X sets of additional results.
+
+author:
+  - name: Pat Leslie
+    url: patrick.leslie@anu.edu.au
+    id: Crawford School of Public Policy, Australian National University
+
 format: 
   pdf:
     template-partials:
